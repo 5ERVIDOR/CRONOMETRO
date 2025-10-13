@@ -31,11 +31,22 @@ th { background:#007bff; color:white; }
 .modal-content h3 { margin-top:0; text-shadow:0 0 10px #0f0; }
 .modal-content p { font-size:5vw; margin:8px 0; }
 .close-btn { background:#dc3545; color:white; border:none; padding:10px 20px; border-radius:10px; font-size:5vw; cursor:pointer; margin-top:12px; }
-@media (min-width:768px) { h1 { font-size:36px; gap:8px; } a { font-size:18px; } .display-container { padding:30px; border-radius:15px; max-width:380px; } .display { font-size:90px; } .partial-display { font-size:45px; } .subtitle { font-size:20px; } button { font-size:18px; padding:10px 18px; border-radius:10px; } table { font-size:18px; } .modal-content p { font-size:16px; } .close-btn { font-size:16px; padding:8px 14px; } }
+@media (min-width:768px) {
+  h1 { font-size:36px; gap:8px; }
+  a { font-size:18px; }
+  .display-container { padding:30px; border-radius:15px; max-width:380px; }
+  .display { font-size:90px; }
+  .partial-display { font-size:45px; }
+  .subtitle { font-size:20px; }
+  button { font-size:18px; padding:10px 18px; border-radius:10px; }
+  table { font-size:18px; }
+  .modal-content p { font-size:16px; }
+  .close-btn { font-size:16px; padding:8px 14px; }
+}
 </style>
 </head>
 <body>
-<h1>👤 Produtividade </h1>
+<h1>👤 Produtividade do Operador</h1>
 <a href="index.html">⬅ Voltar</a>
 
 <div class="display-container">
@@ -144,23 +155,23 @@ function showSummary(){
     modal.style.display="block";
     return;
   }
-  let totalUnits=0, totalParesDia=0, totalParesHora=0;
+  let totalUnits=0;
   rows.forEach(r=>{
     const units=parseInt(r.children[1].getAttribute('data-units'),10);
-    const minBruto=units/1000;
     totalUnits+=units;
-    totalParesDia+=minBruto===0?0:(528/minBruto);
-    totalParesHora+=minBruto===0?0:(60/minBruto);
   });
   const n=rows.length;
-  const avgTime=formatTime(Math.round(totalUnits/n));
-  const avgParesDia=(totalParesDia/n).toFixed(2);
-  const avgParesHora=(totalParesHora/n).toFixed(2);
+  const avgUnits=totalUnits/n;
+  const tempoMedioMin=avgUnits/1000;
+  const avgTime=formatTime(Math.round(avgUnits));
+  const paresDia=(528/tempoMedioMin).toFixed(2);
+  const paresHora=(60/tempoMedioMin).toFixed(2);
+
   summaryText.innerHTML=`
     📝 Total de registros: <b>${n}</b><br>
     ⏱ Tempo médio: <b>${avgTime}</b><br>
-    👟 Média Pares por dia: <b>${avgParesDia}</b><br>
-    👟 Média Pares por hora: <b>${avgParesHora}</b>
+    👟 Pares por dia: <b>${paresDia}</b><br>
+    👟 Pares por hora: <b>${paresHora}</b>
   `;
   modal.style.display="block";
 }
