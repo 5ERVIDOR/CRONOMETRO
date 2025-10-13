@@ -40,9 +40,24 @@ button { padding:3vw 5vw; margin:2vw; border:none; border-radius:3vw; font-weigh
 .register { background:#007bff; color:white; width:90%; margin-top:3vw; font-size:5vw; }
 
 .log { margin-top:4vw; max-width:95%; margin-left:auto; margin-right:auto; }
-table { width:100%; border-collapse: collapse; margin-top:2vw; font-size:4vw; }
-th, td { border:1px solid #ccc; padding:2vw; text-align:center; }
+table { width:100%; border-collapse: collapse; margin-top:2vw; font-size:4vw; table-layout: fixed; }
+th, td {
+  border:1px solid #ccc;
+  padding:2vw;
+  text-align:center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 th { background:#007bff; color:white; }
+
+/* Define larguras fixas proporcionais para cada coluna */
+th:nth-child(1), td:nth-child(1) { width:10%; } /* # */
+th:nth-child(2), td:nth-child(2) { width:20%; } /* Tempo Bruto */
+th:nth-child(3), td:nth-child(3) { width:17%; } /* Pares/dia */
+th:nth-child(4), td:nth-child(4) { width:17%; } /* Pares/hora */
+th:nth-child(5), td:nth-child(5) { width:18%; } /* Pares/dia -10% */
+th:nth-child(6), td:nth-child(6) { width:18%; } /* Pares/hora -10% */
 
 @media(min-width:768px){
   h1{ font-size:36px; gap:8px; }
